@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WW Brand Applications</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1c1b19;--mute:#6b6963;--line:#e2e0da;--accent:#2f5d50;--accent-bg:#e4efeb;
+--ok:#1f6b3a;--ok-bg:#e1f1e6;--warn:#8a5a00;--warn-bg:#fbefd2;--bad:#8c2f2f;--bad-bg:#f6dede;--info:#26527d;--info-bg:#e0ebf6}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1d1d1a;--ink:#ecebe6;--mute:#a09e96;--line:#34332e;--accent:#8fc5b5;--accent-bg:#233630;
+--ok:#8fd4a4;--ok-bg:#1f3326;--warn:#e6c26a;--warn-bg:#382d12;--bad:#e59a9a;--bad-bg:#3a2222;--info:#9cc4ec;--info-bg:#1e2e40}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 14px 60px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+h1{font-size:22px;margin:0}
+.sub{color:var(--mute);font-size:14px}
+button,select,input{font:inherit;color:inherit}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+@media (prefers-color-scheme:dark){.btn{color:#0e1a16}}
+.btn:disabled{opacity:.6;cursor:default}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.count{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.count b{display:block;font-size:26px;line-height:1.1}
+.count span{color:var(--mute);font-size:13px}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.filters label{font-size:12px;color:var(--mute);display:block;margin-bottom:2px}
+.filters select,.filters input{width:100%;padding:9px 8px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.filters .wide{grid-column:1/-1}
+@media(min-width:700px){.filters .wide{grid-column:span 2}}
+h2{font-size:16px;margin:18px 0 8px}
+.upcoming{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.up{flex:0 0 230px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:9px 11px;font-size:14px;cursor:pointer;text-align:left}
+.up b{display:block;font-size:15px}
+.up .t{color:var(--accent);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.card summary{list-style:none;cursor:pointer;padding:12px 14px;min-height:48px}
+.card summary::-webkit-details-marker{display:none}
+.row1{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.brand{font-weight:700;font-size:17px;margin-right:4px;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.c-qualified{background:var(--ok-bg);color:var(--ok)}.c-review{background:var(--warn-bg);color:var(--warn)}.c-not_fit{background:var(--bad-bg);color:var(--bad)}
+.c-yes{background:var(--info-bg);color:var(--info)}.c-no{background:var(--line);color:var(--mute)}.c-x{background:var(--line);color:var(--mute)}
+.row2{margin-top:5px;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.row2 .call{color:var(--ink);font-weight:600}
+.body{border-top:1px solid var(--line);padding:6px 14px 14px}
+.grp{margin-top:16px}
+.fields{display:grid;grid-template-columns:1fr;gap:10px 18px}
+@media(min-width:640px){.fields{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
+.f{min-width:0}.f.wide{grid-column:1/-1}
+.fl{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.fv{font-size:16px;font-weight:600;color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}
+.fv .small{font-weight:400}
+.more{margin-top:18px;border-top:1px dashed var(--line);padding-top:10px}
+.more>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;list-style:none;min-height:32px;display:flex;align-items:center}
+.more>summary::before{content:"▸";margin-right:6px}.more[open]>summary::before{content:"▾"}
+.more .fv{font-weight:400;font-size:14px}
+.grp h3{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:5px}
+dl{margin:0;display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:640px){dl{grid-template-columns:210px 1fr}}
+dt{color:var(--mute);font-size:13px;padding-top:6px}
+dd{margin:0;padding:6px 0 2px;overflow-wrap:anywhere;white-space:pre-wrap}
+@media(min-width:640px){dt{padding:6px 0 4px;border-bottom:1px solid var(--line)}dd{padding:6px 0 4px;border-bottom:1px solid var(--line)}}
+.empty{color:var(--mute)}
+a{color:var(--accent)}
+.msg{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.msg h2{margin-top:0}
+.msg ol{padding-left:20px;margin:6px 0}
+.msg code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:13px}
+.err{border-color:var(--bad);border-style:solid}
+.small{font-size:13px;color:var(--mute)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme:dark){:root{--s1:#338ced;--s2:#e76624}}
+.tabs{display:flex;gap:6px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.tabs a{display:inline-block;padding:10px 16px;min-height:44px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--accent)}
+.an-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{background:transparent;border:0;padding:9px 14px;min-height:44px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--accent-bg);font-weight:700;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:6px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi .l{font-size:12px;color:var(--mute)}
+.kpi .v{font-size:25px;font-weight:700;line-height:1.15}
+.kpi .d{font-size:12px;color:var(--mute);min-height:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.panel h3{margin:0 0 2px;font-size:15px}
+.panel .cap{font-size:13px;color:var(--mute);margin-bottom:8px}
+.an-empty{color:var(--mute);padding:14px 0;font-size:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:2px 0 6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.chart svg{display:block;max-width:100%}
+.chart [data-tip]:hover{opacity:.85}
+.chart [data-tip]:focus{outline:2px solid var(--ink);outline-offset:1px}
+.fn{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;align-items:center;font-size:14px}
+.fn .bar{background:var(--bg);border-radius:4px;height:26px}
+.fn .bar i{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
+.fn .bar span{position:relative;font-weight:700}
+.fnrow{display:contents}
+.fnv{font-size:13px;color:var(--mute);grid-column:2;margin:-2px 0 6px}
+.bds{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.bd-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"l n" "bar bar" "r r";gap:1px 8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bd-row:focus{outline:2px solid var(--ink)}
+@media(min-width:420px){.bd-row{grid-template-columns:128px minmax(0,1fr) 26px 112px;grid-template-areas:"l bar n r";align-items:center}}
+.bd-l{grid-area:l;overflow-wrap:anywhere}.bd-n{grid-area:n;text-align:right;font-weight:700}.bd-r{grid-area:r;font-size:12px;color:var(--mute)}
+.bd-bar{grid-area:bar;background:var(--bg);height:12px;border-radius:3px}
+.bd-bar i{display:block;height:100%;background:var(--s1);border-radius:0 3px 3px 0;min-width:2px}
+.bd-bar i b{display:block;height:100%;background:var(--s2);border-right:2px solid var(--card);border-radius:0 2px 2px 0}
+.dim{opacity:.6}
+.heatwrap{overflow-x:auto}
+.heat{display:grid;grid-template-columns:34px repeat(24,minmax(15px,1fr));gap:2px;min-width:460px;font-size:11px;color:var(--mute)}
+.heat .c{height:24px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink);background:var(--bg)}
+.heat .c.hot{color:#fff}
+.heat .hl{text-align:center}
+.heat .dl{display:flex;align-items:center}
+table.tv{border-collapse:collapse;font-size:13px;margin-top:6px}
+table.tv td,table.tv th{border-bottom:1px solid var(--line);padding:3px 10px 3px 0;text-align:left}
+.tip{position:fixed;z-index:20;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;pointer-events:none;max-width:260px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>WW Brand Applications</h1>
+      <div class="sub">Internal. Whitelist Wealth brand page. Times shown in Arizona time (AZ) unless marked.</div>
+    </div>
+    <div style="text-align:right">
+      <button class="btn" id="refresh" type="button">Refresh</button>
+      <div class="small" id="fresh" style="margin-top:4px">Not loaded yet</div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Views"><a href="#applications" data-tab="applications" class="on">Applications</a><a href="#analytics" data-tab="analytics">Analytics</a></nav>
+
+  <div id="status"></div>
+  <section id="analytics" hidden>
+    <div class="an-bar"><div class="seg" id="an-period" role="group" aria-label="Period"><button type="button" data-p="7" aria-pressed="false">7 days</button><button type="button" data-p="30" aria-pressed="true">30 days</button><button type="button" data-p="90" aria-pressed="false">90 days</button><button type="button" data-p="0" aria-pressed="false">All</button></div><span class="small" id="an-range"></span></div>
+    <div id="an-body"></div>
+    <p class="small">This board counts applications only. Page visits are not in this data; check Vercel Analytics for visits. Times are Arizona time (AZ).</p>
+  </section>
+  <div class="tip" id="tip" hidden></div>
+  <div id="main" hidden>
+    <div class="counts" id="counts"></div>
+
+    <h2>Upcoming calls</h2>
+    <div class="upcoming" id="upcoming"></div>
+    <div class="small" id="upcoming-empty" hidden>No upcoming calls with a stored time. Bookings now happen in the GHL calendar, so call times are in GHL; here they show as "booked".</div>
+
+    <h2>Applications</h2>
+    <div class="filters" id="filters">
+      <div><label for="f-result">Result</label><select id="f-result"><option value="">All</option><option value="qualified">Qualified</option><option value="review">Review</option><option value="not_fit">Not a fit</option></select></div>
+      <div><label for="f-booked">Booked</label><select id="f-booked"><option value="">All</option><option value="yes">Booked</option><option value="no">Not booked</option></select></div>
+      <div><label for="f-field">Date range applies to</label><select id="f-field"><option value="created">Applied date</option><option value="call">Call date</option></select></div>
+      <div><label for="f-from">From</label><input id="f-from" type="date"></div>
+      <div><label for="f-to">To</label><input id="f-to" type="date"></div>
+      <div><label for="f-sort">Sort</label><select id="f-sort"><option value="new">Newest first</option><option value="call">Call time, soonest</option></select></div>
+      <div class="wide"><label for="f-q">Search brand, name, email, phone</label><input id="f-q" type="search" placeholder="Search"></div>
+    </div>
+    <div class="small" id="shown" style="margin-bottom:8px"></div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var SHEET_ID = "1HNd9Wn-y2lqY9ZUIOSsh-hamiKpbyujKlgKhNtSvmJY";
+  var SERVER = "Google Drive", TOOL = "download_file_content";
+  var AZ = "America/Phoenix";
+  var $ = function (id) { return document.getElementById(id); };
+  var rows = [], loadedAt = null, mcp = null;
+  var tab = (/analytics/.test(location.hash)) ? "analytics" : "applications", dataOn = false, ready = false, period = 30;
+
+  /* ---------- labels (mirror the form on the WW brand page) ---------- */
+  var L = {
+    role: { founder_owner: "Founder / Owner", marketing_lead: "Marketing lead or director", creative_strategist: "Creative strategist", media_buyer: "Media buyer or paid social manager", ecom_manager: "Ecommerce or growth manager", agency: "Agency or consultant working for a brand", other: "Other" },
+    sales_channels: { shopify_dtc: "Shopify or own site (DTC)", tiktok_shop: "TikTok Shop", amazon: "Amazon", retail: "Retail (in-store or wholesale)", other: "Other" },
+    category: { beauty_skincare: "Beauty and skincare", health_supplements: "Health and supplements", home_kitchen: "Home and kitchen", fashion_accessories: "Fashion and accessories", pets: "Pets", baby_kids: "Baby and kids", fitness_outdoors: "Fitness and outdoors", food_beverage: "Food and beverage", tech_gadgets: "Tech and gadgets", other: "Other" },
+    revenue_band: { under_10k: "Under $10K / month", "10k_50k": "$10K to $50K", "50k_250k": "$50K to $250K", "250k_1m": "$250K to $1M", "1m_5m": "$1M to $5M", "5m_20m": "$5M to $20M", "20m_plus": "$20M+", "1m_plus": "$1M+ (old option)" },
+    ad_spend_band: { none: "None yet", under_5k: "Under $5K", "5k_20k": "$5K to $20K", "20k_100k": "$20K to $100K", "100k_500k": "$100K to $500K", "500k_1m": "$500K to $1M", "1m_5m": "$1M to $5M", "5m_plus": "$5M+", "100k_plus": "$100K+ (old)" },
+    on_trybe: { yes: "Yes, we have a Trybe account", no: "No, but I know what it is", unsure: "Not sure what Trybe is" },
+    wants: { ugc_ads: "UGC for ads", whitelisting: "Whitelisting or partnership ads", retainers: "Ongoing creator retainers", tiktok_affiliate: "TikTok Shop affiliate content", creative_strategist: "A creative strategist for our brand" },
+    videos_per_month: { "1_15": "1 to 15", "16_50": "16 to 50", "51_150": "51 to 150", "151_500": "151 to 500", "501_2000": "501 to 2,000", "2000_plus": "2,001+", not_sure: "Not sure yet", under_10: "1 to 5 (old)", "10_30": "6 to 30 (old options 6 to 15 or 16 to 30)", "30_100": "31 to 60+ (old options 31 to 60 or 60+)", "100_plus": "100+ (old)" },
+    budget_band: { under_1k: "Under $1K", "1k_3k": "$1K to $3K", "3k_10k": "$3K to $10K", "10k_25k": "$10K to $25K", "25k_100k": "$25K to $100K", "100k_500k": "$100K to $500K", "500k_plus": "$500K+", not_sure: "Not sure yet", "10k_plus": "$10K+ (old options $10K to $25K or $25K+)" },
+    ships_samples_us: { yes: "Yes", not_yet: "Not yet, but we could", no: "No, or our product is digital" },
+    start_timeline: { now: "As soon as possible", "30_days": "Within 30 days", "90_days": "In 1 to 3 months", researching: "Just exploring" },
+    heard_from: { austin: "Austin McCoo", trybe: "Trybe", instagram: "Instagram", tiktok: "TikTok", meta_ad: "A Meta ad", referral: "A referral", other: "Other" },
+    result: { qualified: "Qualified", review: "Review", not_fit: "Not a fit" },
+    shown_screen: { qualified: "Calendar (qualified screen)", not_fit: "Not-a-fit screen", review: "Review screen" }
+  };
+  var MULTI = { sales_channels: 1, wants: 1 };
+  var GROUPS = [
+    ["Contact (step 1: Who are we talking to?)", [["first_name", "First name"], ["last_name", "Last name"], ["email", "Work email", "mail"], ["phone", "Phone", "tel"], ["brand_name", "Brand name"], ["website", "Website", "url"], ["role", "Your role"]]],
+    ["The business (step 2: Tell us about the business.)", [["sales_channels", "Where do you sell?"], ["category", "Product category"], ["category_other", "Product category, other (typed)"], ["revenue_band", "Monthly revenue"], ["ad_spend_band", "Monthly paid social ad spend"], ["on_trybe", "Are you on Trybe already?"]]],
+    ["What they want (step 3: What would you want from us?)", [["wants", "What are you looking for?"], ["videos_per_month", "Videos per month"], ["budget_band", "Monthly creator and content budget"], ["ships_samples_us", "Can you ship free product samples to US creators?"], ["start_timeline", "When do you want to start?"], ["heard_from", "How did you hear about us?"], ["notes", "Anything else we should know?"]]],
+    ["Scoring", [["result", "Result"], ["score", "Score"], ["reasons", "Reasons"], ["shown_screen", "Screen they saw"]]],
+    ["Booking", [["booked", "Booked"], ["booked_at", "Booked at", "time"], ["booked_source", "Booked via"], ["call_start", "Call start", "time"], ["call_end", "Call end", "time"], ["calendly_event_uri", "Calendly event"], ["calendly_invitee_uri", "Calendly invitee"]]],
+    ["Source", [["utm_source", "utm_source"], ["utm_medium", "utm_medium"], ["utm_campaign", "utm_campaign"], ["utm_content", "utm_content"], ["utm_term", "utm_term"], ["referrer", "Referrer", "url"], ["landing_url", "Landing page", "url"]]],
+    ["Consent", [["consent", "Agreed to save application, email and call"], ["consent_text", "Consent wording shown"], ["consent_version", "Consent version"], ["privacy_version", "Privacy Policy version"], ["terms_version", "Terms version"], ["sms_consent", "Text consent box checked"], ["sms_consent_text", "Text consent wording shown"], ["sms_consent_version", "Text consent version"], ["sms_consent_at", "Text consent at", "time"], ["sms_opt_out_at", "Texts stopped (STOP) at", "time"], ["ghl_sync", "GHL text sync"], ["ghl_booking_sync", "GHL booking sync"]]],
+    ["Team and technical", [["status", "Status"], ["owner_notes", "Owner notes"], ["app_id", "Application ID"], ["created_at", "Applied at", "time"], ["updated_at", "Last updated", "time"], ["client_submitted_at", "Browser submit time", "time"], ["tz", "Brand's time zone"], ["user_agent", "Browser / device"]]]
+  ];
+
+  /* ---------- helpers ---------- */
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function g(r, k) { return String(r[k] == null ? "" : r[k]).trim(); }
+  function parseDate(s) { var t = Date.parse(s); return isNaN(t) ? null : new Date(t); }
+  function fmt(d, tz) {
+    try { return new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }).format(d); }
+    catch (e) { return ""; }
+  }
+  function azKey(d) { return new Intl.DateTimeFormat("en-CA", { timeZone: AZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d); }
+  function whenAZ(s) { var d = parseDate(s); return d ? fmt(d, AZ) + " AZ" : (s ? s : ""); }
+  function tzOf(r) { var z = g(r, "tz"); try { if (z) { new Intl.DateTimeFormat("en-US", { timeZone: z }); return z; } } catch (e) {} return ""; }
+  function callOwn(r) { var d = parseDate(g(r, "call_start")), z = tzOf(r); return (d && z) ? fmt(d, z) + " (" + z + ")" : ""; }
+  function label(k, v) {
+    if (!v) return "";
+    if (MULTI[k]) return v.split("|").map(function (x) { return (L[k] && L[k][x]) || x; }).join(", ");
+    if (k === "reasons") return v.split("|").join(", ");
+    if (L[k] && L[k][v]) return L[k][v];
+    if (k === "booked" || k === "consent" || k === "sms_consent") return (v === "yes" || v === "true") ? "Yes" : (v === "no" || v === "false" ? "No" : v);
+    return v;
+  }
+  function isBooked(r) { return g(r, "booked") === "yes"; }
+  function chip(cls, text) { return '<span class="chip ' + cls + '">' + esc(text) + "</span>"; }
+
+  /* ---------- CSV ---------- */
+  function parseCSV(t) {
+    var out = [], row = [], cur = "", q = false, i = 0, c;
+    if (t.charCodeAt(0) === 0xFEFF) t = t.slice(1);
+    for (; i < t.length; i++) {
+      c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+      else if (c === '"') q = true;
+      else if (c === ",") { row.push(cur); cur = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(cur); out.push(row); row = []; cur = ""; }
+      else cur += c;
+    }
+    if (cur !== "" || row.length) { row.push(cur); out.push(row); }
+    return out.filter(function (r) { return r.some(function (x) { return x !== ""; }); });
+  }
+  function b64text(b) {
+    try { var bin = atob(b.replace(/\s/g, "")), bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new TextDecoder("utf-8").decode(bytes); }
+    catch (e) { return null; }
+  }
+  function extractCSV(p) {
+    if (typeof p === "string") { var d = b64text(p); return (d && d.indexOf(",") > -1 && /^[A-Za-z0-9+\/=\s]+$/.test(p) && p.length > 40) ? d : p; }
+    if (!p || typeof p !== "object") return "";
+    var keys = ["content", "contentBase64", "base64Content", "base64", "data", "fileContent", "text"];
+    for (var i = 0; i < keys.length; i++) {
+      var v = p[keys[i]];
+      if (typeof v === "string" && v) { var dec = /^[A-Za-z0-9+\/=\s]+$/.test(v) ? b64text(v) : null; return dec != null && dec.indexOf(",") > -1 ? dec : v; }
+    }
+    return "";
+  }
+
+  /* ---------- load ---------- */
+  function setStatus(html, cls) { $("status").innerHTML = html ? '<div class="msg ' + (cls || "") + '">' + html + "</div>" : ""; }
+  var SETUP_HELP = '<ol><li>Open the sheet "WW Brand Applications" in Google Drive.</li><li>Rename the first tab (<code>Sheet1</code>) to <code>Applications</code>. This board reads the first tab only.</li><li>Open Extensions, Apps Script, paste in <code>Code.gs</code>, run <code>setup</code> once, then deploy it as a web app.</li><li>Put the web app link and token in the brand page <code>config.js</code> (CAPTURE_URL and CAPTURE_TOKEN).</li></ol>';
+
+  /* Web version: rows come from the capture Apps Script (GET ?key=ADMIN_KEY). The key is never in this file:
+     it arrives in the link after "#k=" (never sent to any server) and is kept in this browser only. */
+  var FEED = "https://script.google.com/macros/s/AKfycbydY0cW09s6H7L0o8I5Eo1H4s6Dqlem6rOfphZzPtLckYbmyQ37pjud2086KUVgt9QG/exec";
+  var KEY = (function () {
+    var m = location.hash.match(/[#&]k=([^&]+)/), k = m ? decodeURIComponent(m[1]) : "";
+    try { if (k) localStorage.setItem("wwb_key", k); else k = localStorage.getItem("wwb_key") || ""; } catch (e) {}
+    if (m) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+    return k;
+  })();
+  async function load(force) {
+    $("refresh").disabled = true; $("fresh").textContent = "Loading...";
+    try {
+      if (!KEY) { show(false); setStatus("<h2>Private board</h2><p>Open this board from the team's link (it carries the access key).</p>", "err"); $("fresh").textContent = ""; return; }
+      var resp = await fetch(FEED + "?key=" + encodeURIComponent(KEY) + "&t=" + Date.now(), { cache: "no-store" });
+      var txt = await resp.text(), data = null;
+      try { data = JSON.parse(txt); } catch (e) {}
+      if (!Array.isArray(data)) { show(false); setStatus("<h2>Access key not accepted</h2><p>The link's key does not match the one set in the capture script. Open the board from the team's current link.</p>", "err"); $("fresh").textContent = "Load failed"; try { localStorage.removeItem("wwb_key"); } catch (e) {} return; }
+      var head0 = data.length ? Object.keys(data[0]) : ["app_id", "brand_name"];
+      var table = [head0].concat(data.map(function (o) { return head0.map(function (h) { var v = o[h]; return v == null ? "" : String(v); }); }));
+      if (!data.length) table = [];
+      loadedAt = new Date();
+      $("fresh").textContent = "Updated " + fmt(loadedAt, AZ) + " AZ";
+      ready = true;
+      if (!table.length) {
+        rows = []; show(false);
+        setStatus("<h2>Waiting for the first application</h2><p>The sheet is empty. Nothing has been captured yet, or the Apps Script <code>setup</code> has not been run. To get this board filling:</p>" + SETUP_HELP + '<p class="small">After setup, submit one test application on the brand page. It shows up here within a minute of pressing Refresh.</p>');
+        return;
+      }
+      var head = table[0].map(function (h) { return h.trim(); });
+      if (head.indexOf("app_id") < 0 || head.indexOf("brand_name") < 0) {
+        rows = []; ready = false; show(false);
+        setStatus("<h2>The first tab is not the Applications tab</h2><p>This board reads the first tab of the sheet and did not find the <code>app_id</code> and <code>brand_name</code> columns there. Rename the first tab to <code>Applications</code> (or drag the Applications tab to the front).</p>" + SETUP_HELP, "err");
+        return;
+      }
+      rows = table.slice(1).map(function (cells) { var o = {}; head.forEach(function (h, i) { o[h] = cells[i] == null ? "" : cells[i]; }); return o; })
+        .filter(function (o) { return o.app_id || o.brand_name || o.email; });
+      setStatus("");
+      if (!rows.length) {
+        show(false);
+        setStatus("<h2>Waiting for the first application</h2><p>The sheet has its header row but no applications yet. Submit a test application on the brand page, then press Refresh.</p>");
+        return;
+      }
+      show(true); render();
+    } catch (e) { fail(e); }
+    finally { $("refresh").disabled = false; applyTab(); }
+  }
+  function show(on) { dataOn = on; applyTab(); }
+  function fail(e) {
+    var c = e && e.code, msg;
+    if (c === "needs_reauth") msg = "<h2>Reconnect Google Drive</h2><p>The Drive connection expired. In claude.ai go to Settings, Connectors, reconnect Google Drive, then press Refresh.</p>";
+    else if (c === "server_not_connected" || c === "server_not_found") msg = "<h2>Google Drive is not connected</h2><p>Add the Google Drive connector in claude.ai Settings, Connectors, then reload this page.</p>";
+    else if (c === "approval_required" || c === "not_in_manifest" || c === "consent_required") msg = "<h2>Drive access needed</h2><p>Allow Google Drive for this board when Claude asks, then press Refresh. If you declined, re-enable it in the artifact's connector settings.</p>";
+    else if (c === "selection_required") msg = "<h2>Choose a Google Drive connection</h2><p>You have more than one Google Drive connector. Choose the one that owns the sheet, then press Refresh.</p>";
+    else if (c === "tool_error") msg = "<h2>Drive could not open the sheet</h2><p>This Google account cannot open the sheet (ID ending " + esc(SHEET_ID.slice(-6)) + "). Open it with the account that owns it, or share the sheet with this account.</p>";
+    else if (c === "response_too_large") msg = "<h2>The sheet is too large to load</h2><p>Archive older applications to another tab or file, keeping the Applications tab first.</p>";
+    else if (e && e.retryable) msg = "<h2>Google Drive did not answer</h2><p>Temporary problem. Press Refresh in a few seconds.</p>";
+    else msg = "<h2>Could not load the sheet</h2><p>" + esc((e && e.message) || "Unknown error") + "</p>";
+    setStatus(msg, "err"); $("fresh").textContent = "Load failed";
+    if (!rows.length) show(false);
+  }
+
+  /* ---------- render ---------- */
+  function filtered() {
+    var res = $("f-result").value, bk = $("f-booked").value, fld = $("f-field").value, from = $("f-from").value, to = $("f-to").value, q = $("f-q").value.trim().toLowerCase(), sort = $("f-sort").value;
+    var list = rows.filter(function (r) {
+      if (res && g(r, "result") !== res) return false;
+      if (bk === "yes" && !isBooked(r)) return false;
+      if (bk === "no" && isBooked(r)) return false;
+      if (from || to) {
+        var d = parseDate(g(r, fld === "call" ? "call_start" : "created_at")); if (!d) return false;
+        var k = azKey(d); if (from && k < from) return false; if (to && k > to) return false;
+      }
+      if (q) { var hay = [g(r, "brand_name"), g(r, "first_name"), g(r, "last_name"), g(r, "email"), g(r, "phone"), g(r, "website")].join(" ").toLowerCase(); if (hay.indexOf(q) < 0) return false; }
+      return true;
+    });
+    var ts = function (r, k) { var d = parseDate(g(r, k)); return d ? d.getTime() : null; };
+    list.sort(function (a, b) {
+      if (sort === "call") { var x = ts(a, "call_start"), y = ts(b, "call_start"); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return x - y; }
+      return (ts(b, "created_at") || 0) - (ts(a, "created_at") || 0);
+    });
+    return list;
+  }
+  function upcoming() {
+    var now = Date.now();
+    return rows.filter(function (r) { var d = parseDate(g(r, "call_start")); return isBooked(r) && d && d.getTime() >= now - 30 * 60000; })
+      .sort(function (a, b) { return parseDate(g(a, "call_start")) - parseDate(g(b, "call_start")); });
+  }
+  function counts() {
+    var q = rows.filter(function (r) { return g(r, "result") === "qualified"; }).length;
+    var rv = rows.filter(function (r) { return g(r, "result") === "review"; }).length;
+    var nf = rows.filter(function (r) { return g(r, "result") === "not_fit"; }).length;
+    var b = rows.filter(isBooked).length, u = upcoming().length;
+    var items = [[rows.length, "Applied"], [q, "Qualified"], [rv, "Review"], [nf, "Not a fit"], [b, "Booked"], [u, "Upcoming calls"]];
+    $("counts").innerHTML = items.map(function (i) { return '<div class="count"><b>' + i[0] + "</b><span>" + esc(i[1]) + "</span></div>"; }).join("");
+  }
+  function cardSummary(r, i) {
+    var res = g(r, "result"), name = (g(r, "first_name") + " " + g(r, "last_name")).trim();
+    var call = g(r, "call_start"), own = callOwn(r);
+    var bookedTxt = isBooked(r) ? (call ? "Booked" : "Booked (no call time stored)") : "Not booked";
+    var src = [g(r, "utm_source"), g(r, "utm_campaign")].filter(Boolean).join(" / ") || (g(r, "heard_from") ? "Heard from: " + label("heard_from", g(r, "heard_from")) : "");
+    return '<summary><div class="row1"><span class="brand">' + esc(g(r, "brand_name") || "(no brand name)") + "</span>" +
+      chip("c-" + (L.result[res] ? res : "x"), L.result[res] || res || "No result") + chip(isBooked(r) ? "c-yes" : "c-no", bookedTxt) +
+      (g(r, "status") ? chip("c-x", g(r, "status")) : "") + "</div>" +
+      '<div class="row2">' + esc(name) + (g(r, "email") ? " · " + esc(g(r, "email")) : "") + (g(r, "phone") ? " · " + esc(g(r, "phone")) : "") + "</div>" +
+      '<div class="row2">Applied ' + esc(whenAZ(g(r, "created_at"))) + "</div>" +
+      (call ? '<div class="row2 call">Call ' + esc(whenAZ(call)) + (own ? " · brand time: " + esc(own) : "") + "</div>" : "") +
+      (src ? '<div class="row2">Source: ' + esc(src) + "</div>" : "") + "</summary>";
+  }
+  function valueHTML(r, k, kind) {
+    var v = g(r, k); if (!v) return '<span class="empty">(blank)</span>';
+    if (kind === "time") { var d = parseDate(v); if (d) { var o = callOwn(r); return esc(fmt(d, AZ) + " AZ") + (k === "call_start" && o ? '<br><span class="small">Brand time: ' + esc(o) + "</span>" : ""); } }
+    if (kind === "mail") return '<a href="mailto:' + esc(encodeURIComponent(v).replace(/%40/g, "@")) + '">' + esc(v) + "</a>";
+    if (kind === "tel") return '<a href="tel:' + esc(v.replace(/[^\d+]/g, "")) + '">' + esc(v) + "</a>";
+    if ((kind === "url" || /_uri$/.test(k)) && /^https:\/\//i.test(v)) return '<a href="' + esc(v) + '" target="_blank" rel="noopener noreferrer">' + esc(v) + "</a>";
+    if (kind === "url" && /^https?:\/\//i.test(v)) return '<a href="' + esc(v) + '" target="_blank" rel="noopener noreferrer">' + esc(v) + "</a>";
+    return esc(label(k, v));
+  }
+  /* Card body: answers first, record-keeping fields folded away. Blank fields are left out entirely. */
+  var WIDE = { notes: 1, wants: 1, sales_channels: 1, reasons: 1, consent_text: 1, sms_consent_text: 1, user_agent: 1, landing_url: 1, referrer: 1, calendly_event_uri: 1, calendly_invitee_uri: 1, owner_notes: 1 };
+  var RECORD_GROUPS = { "Source": 1, "Consent": 1, "Team and technical": 1 };
+  function groupTitle(t) { return t.replace(/\s*\(.*\)\s*$/, ""); }
+  function fieldsHTML(r, fields) {
+    var items = fields.filter(function (f) { return g(r, f[0]); });
+    if (!items.length) return "";
+    return '<div class="fields">' + items.map(function (f) {
+      return '<div class="f' + (WIDE[f[0]] ? " wide" : "") + '"><div class="fl">' + esc(f[1]) + '</div><div class="fv">' + valueHTML(r, f[0], f[2]) + "</div></div>";
+    }).join("") + "</div>";
+  }
+  function cardBody(r) {
+    var known = {}, main = "", record = "";
+    GROUPS.forEach(function (gp) {
+      gp[1].forEach(function (f) { known[f[0]] = 1; });
+      var inner = fieldsHTML(r, gp[1]);
+      if (!inner) return;
+      var block = '<section class="grp"><h3>' + esc(groupTitle(gp[0])) + "</h3>" + inner + "</section>";
+      if (RECORD_GROUPS[gp[0]]) record += block; else main += block;
+    });
+    var extra = Object.keys(r).filter(function (k) { return !known[k] && k.charAt(0) !== "_" && g(r, k); });
+    if (extra.length) record += '<section class="grp"><h3>Other columns</h3>' + fieldsHTML(r, extra.map(function (k) { return [k, k]; })) + "</section>";
+    if (record) main += '<details class="more"><summary>Source, consent and technical details</summary>' + record + "</details>";
+    return '<div class="body">' + (main || '<p class="sub">No answers saved for this application.</p>') + "</div>";
+  }
+  function render() {
+    counts();
+    var up = upcoming();
+    $("upcoming-empty").hidden = up.length > 0;
+    $("upcoming").innerHTML = up.map(function (r) {
+      var own = callOwn(r);
+      return '<button type="button" class="up" data-id="' + esc(g(r, "app_id")) + '"><span class="t">' + esc(whenAZ(g(r, "call_start"))) + "</span><b>" + esc(g(r, "brand_name")) + "</b>" +
+        esc((g(r, "first_name") + " " + g(r, "last_name")).trim()) + (own ? '<br><span class="small">Brand: ' + esc(own) + "</span>" : "") + "<br>" +
+        '<span class="small">' + esc(L.result[g(r, "result")] || g(r, "result")) + (g(r, "revenue_band") ? " · " + esc(label("revenue_band", g(r, "revenue_band"))) : "") + "</span></button>";
+    }).join("");
+    var list = filtered();
+    $("shown").textContent = "Showing " + list.length + " of " + rows.length;
+    $("list").innerHTML = list.length ? list.map(function (r, i) { return '<details class="card" data-id="' + esc(g(r, "app_id")) + '">' + cardSummary(r, i) + "</details>"; }).join("")
+      : '<div class="msg">No applications match these filters.</div>';
+  }
+  var opened = {};
+  $("list").addEventListener("toggle", function (e) {
+    var d = e.target; if (!d || d.tagName !== "DETAILS") return;
+    var id = d.getAttribute("data-id");
+    if (d.open) { opened[id] = 1; if (!d.querySelector(".body")) { var r = rows.filter(function (x) { return g(x, "app_id") === id; })[0]; if (r) d.insertAdjacentHTML("beforeend", cardBody(r)); } }
+    else delete opened[id];
+  }, true);
+  $("upcoming").addEventListener("click", function (e) {
+    var b = e.target.closest(".up"); if (!b) return;
+    var id = b.getAttribute("data-id");
+    $("f-result").value = ""; $("f-booked").value = ""; $("f-from").value = ""; $("f-to").value = ""; $("f-q").value = ""; render();
+    var cards = $("list").querySelectorAll("details");
+    for (var i = 0; i < cards.length; i++) if (cards[i].getAttribute("data-id") === id) { cards[i].open = true; cards[i].scrollIntoView({ behavior: "smooth", block: "start" }); break; }
+  });
+  ["f-result", "f-booked", "f-field", "f-from", "f-to", "f-sort"].forEach(function (id) { $(id).addEventListener("change", render); });
+  $("f-q").addEventListener("input", render);
+  $("refresh").addEventListener("click", function () { load(true); });
+
+  /* ================= ANALYTICS ================= */
+  var DAY = 86400000, DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  var ORD = {
+    revenue_band: Object.keys(L.revenue_band), ad_spend_band: Object.keys(L.ad_spend_band), budget_band: Object.keys(L.budget_band),
+    videos_per_month: ["under_10", "10_30", "30_100", "100_plus", "1_15", "16_50", "51_150", "151_500", "501_2000", "2000_plus", "not_sure"], start_timeline: Object.keys(L.start_timeline), ships_samples_us: Object.keys(L.ships_samples_us)
+  };
+  var BD = [
+    { k: "utm_source", t: "Source (utm_source)", raw: 1 }, { k: "heard_from", t: "How they heard about us" }, { k: "category", t: "Product category" },
+    { k: "revenue_band", t: "Monthly revenue", ord: 1 }, { k: "ad_spend_band", t: "Monthly paid social ad spend", ord: 1 }, { k: "budget_band", t: "Monthly creator and content budget", ord: 1 },
+    { k: "videos_per_month", t: "Videos per month", ord: 1 }, { k: "start_timeline", t: "When they want to start", ord: 1 }, { k: "role", t: "Role" },
+    { k: "sales_channels", t: "Where they sell", multi: 1 }, { k: "wants", t: "What they are looking for", multi: 1 }, { k: "ships_samples_us", t: "Can ship samples to US creators", ord: 1 }
+  ];
+  function addDays(key, n) { var d = new Date(key + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function weekStart(key) { var d = new Date(key + "T00:00:00Z"); return addDays(key, -((d.getUTCDay() + 6) % 7)); }
+  function keyLabel(key, long) { return new Date(key + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", weekday: long ? "short" : undefined, month: "short", day: "numeric" }); }
+  function median(a) { if (!a.length) return null; a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+  function dur(ms) { if (ms == null) return "—"; var m = Math.round(ms / 60000); if (m < 1) return "<1 min"; if (m < 60) return m + " min"; var h = Math.floor(m / 60); if (h < 48) return h + "h " + (m % 60) + "m"; return Math.floor(h / 24) + "d " + (h % 24) + "h"; }
+  function pct(a, b) { return b ? a / b * 100 : null; }
+  function fp(v) { return v == null ? "—" : (Math.round(v * 10) / 10) + "%"; }
+  function st(r) { return g(r, "status").toLowerCase(); }
+  function isShowed(r) { var s = st(r); return s === "call done" || s === "won"; }
+  function isSigned(r) { return st(r) === "won"; }
+  function isLost(r) { return st(r) === "lost"; }
+  function stats(list) {
+    var o = { n: list.length, q: 0, rv: 0, nf: 0, b: 0, bq: 0, showed: 0, signed: 0, lost: 0 }, gaps = [];
+    list.forEach(function (r) {
+      var res = g(r, "result"); if (res === "qualified") o.q++; else if (res === "review") o.rv++; else if (res === "not_fit") o.nf++;
+      if (isBooked(r)) { o.b++; if (res === "qualified") o.bq++; var c = parseDate(g(r, "created_at")), b = parseDate(g(r, "booked_at")); if (c && b && b >= c) gaps.push(b - c); }
+      if (isShowed(r)) o.showed++; if (isSigned(r)) o.signed++; if (isLost(r)) o.lost++;
+    });
+    o.med = median(gaps); return o;
+  }
+  function dCount(c, p) { if (p == null) return ""; if (p === 0) return c ? "▲ from 0" : "no change"; var v = Math.round((c - p) / p * 100); return v === 0 ? "no change" : (v > 0 ? "▲ " : "▼ ") + Math.abs(v) + "%"; }
+  function dPP(c, p) { if (c == null || p == null) return ""; var v = Math.round((c - p) * 10) / 10; return v === 0 ? "no change" : (v > 0 ? "▲ " : "▼ ") + Math.abs(v) + " pts"; }
+  function emptyMsg(total) { return '<div class="an-empty">' + (total ? "No applications in this period." : "No applications in the sheet yet. This fills in once the first application arrives.") + "</div>"; }
+
+  function periodSets() {
+    var now = azKey(new Date()), cur, prev = null, from = null;
+    rows.forEach(function (r) { var d = parseDate(g(r, "created_at")); r._k = d ? azKey(d) : ""; });
+    if (period) {
+      from = addDays(now, -(period - 1)); var pf = addDays(from, -period);
+      cur = rows.filter(function (r) { return r._k && r._k >= from && r._k <= now; });
+      prev = rows.filter(function (r) { return r._k && r._k >= pf && r._k < from; });
+    } else cur = rows.filter(function (r) { return r._k; });
+    return { now: now, from: from, cur: cur, prev: prev };
+  }
+  function kpi(l, v, d) { return '<div class="kpi"><div class="l">' + esc(l) + '</div><div class="v">' + esc(v) + '</div><div class="d">' + esc(d || "") + "</div></div>"; }
+
+  function kpisHTML(P) {
+    var c = stats(P.cur), p = P.prev ? stats(P.prev) : null;
+    var calls = function (a, b) { return rows.filter(function (r) { var d = parseDate(g(r, "call_start")); if (!isBooked(r) || !d) return false; var k = azKey(d); return k >= a && k < b; }).length; };
+    var ws = weekStart(P.now), tw = calls(ws, addDays(ws, 7)), nw = calls(addDays(ws, 7), addDays(ws, 14)), lw = calls(addDays(ws, -7), ws);
+    var statusUsed = rows.some(function (r) { return isShowed(r) || isLost(r); });
+    var rate = function (a, b) { return pct(a, b); };
+    var h = kpi("Applications", String(c.n), p ? dCount(c.n, p.n) : "");
+    h += kpi("Qualified", fp(rate(c.q, c.n)), (c.q + " brands") + (p && p.n ? " · " + dPP(rate(c.q, c.n), rate(p.q, p.n)) : ""));
+    h += kpi("Review", fp(rate(c.rv, c.n)), (c.rv + " brands") + (p && p.n ? " · " + dPP(rate(c.rv, c.n), rate(p.rv, p.n)) : ""));
+    h += kpi("Not a fit", fp(rate(c.nf, c.n)), (c.nf + " brands") + (p && p.n ? " · " + dPP(rate(c.nf, c.n), rate(p.nf, p.n)) : ""));
+    h += kpi("Booked ÷ applied", fp(rate(c.b, c.n)), c.b + " booked" + (p && p.n ? " · " + dPP(rate(c.b, c.n), rate(p.b, p.n)) : ""));
+    h += kpi("Booked ÷ qualified", fp(rate(c.bq, c.q)), c.bq + " of " + c.q + (p && p.q ? " · " + dPP(rate(c.bq, c.q), rate(p.bq, p.q)) : ""));
+    h += kpi("Median apply to booking", dur(c.med), p && p.med != null ? "before: " + dur(p.med) : "");
+    h += kpi("Calls this week", String(tw), "last week " + lw + " · " + dCount(tw, lw));
+    h += kpi("Calls next week", String(nw), "Mon to Sun, AZ");
+    if (statusUsed) {
+      h += kpi("Showed", String(c.showed), (c.b ? fp(rate(c.showed, c.b)) + " of booked" : "") + (p ? " · " + dCount(c.showed, p.showed) : ""));
+      h += kpi("Signed", String(c.signed), (c.showed ? fp(rate(c.signed, c.showed)) + " of showed" : "signed rate —") + (p ? " · " + dCount(c.signed, p.signed) : ""));
+      h += kpi("Lost", String(c.lost), p ? dCount(c.lost, p.lost) : "");
+    } else h += kpi("Showed / signed / lost", "—", 'Fills in when "status" is set in the sheet (Call done, Won, Lost)');
+    return '<div class="kpis">' + h + "</div>" + '<div class="small" style="margin-bottom:12px">' + (P.prev ? "Changes compare with the previous " + period + " days." : "All time: no comparison.") + ' "Showed" counts status Call done or Won; "Signed" is Won.</div>';
+  }
+
+  function seriesHTML(P) {
+    if (!P.cur.length) return emptyMsg(rows.length);
+    var now = P.now, start = P.from || P.cur.reduce(function (m, r) { return r._k < m ? r._k : m; }, now);
+    var span = Math.round((new Date(now) - new Date(start)) / DAY) + 1, weekly = span > 45, bk = [], map = {}, key;
+    for (var k = weekly ? weekStart(start) : start; k <= now; k = addDays(k, weekly ? 7 : 1)) { var o = { k: k, a: 0, b: 0 }; bk.push(o); map[k] = o; }
+    P.cur.forEach(function (r) { var o = map[weekly ? weekStart(r._k) : r._k]; if (o) { o.a++; if (isBooked(r)) o.b++; } });
+    var W = Math.max(280, $("an-body").clientWidth - 30), H = 210, ml = 30, mr = 4, mt = 8, mb = 26, pw = W - ml - mr, ph = H - mt - mb, mx = 0;
+    bk.forEach(function (o) { if (o.a > mx) mx = o.a; }); mx = mx <= 2 ? 2 : Math.ceil(mx / 2) * 2;
+    var n = bk.length, bw = pw / n, barW = Math.max(2, Math.min(30, bw * 0.72)), bkW = Math.max(2, barW * 0.55), y = function (v) { return mt + ph - v / mx * ph; };
+    var s = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Applications over time, with booked overlaid">';
+    [0, mx / 2, mx].forEach(function (t) { s += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="var(--line)"/><text x="' + (ml - 5) + '" y="' + (y(t) + 4) + '" text-anchor="end" font-size="11" fill="var(--mute)">' + t + "</text>"; });
+    var every = Math.ceil(n / Math.max(1, Math.floor(pw / 46)));
+    bk.forEach(function (o, i) {
+      var cx = ml + bw * i + bw / 2, tip = (weekly ? "Week of " + keyLabel(o.k, false) : keyLabel(o.k, true)) + ": " + o.a + " applied, " + o.b + " booked";
+      if (o.a) s += '<rect x="' + (cx - barW / 2) + '" y="' + y(o.a) + '" width="' + barW + '" height="' + (y(0) - y(o.a)) + '" rx="2" fill="var(--s1)"/>';
+      if (o.b) s += '<rect x="' + (cx - bkW / 2) + '" y="' + y(o.b) + '" width="' + bkW + '" height="' + (y(0) - y(o.b)) + '" rx="2" fill="var(--s2)" stroke="var(--card)" stroke-width="2"/>';
+      if (i % every === 0) s += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--mute)">' + esc(keyLabel(o.k, false)) + "</text>";
+      s += '<rect x="' + (ml + bw * i) + '" y="' + mt + '" width="' + bw + '" height="' + ph + '" fill="transparent" tabindex="0" data-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '"/>';
+    });
+    s += "</svg>";
+    var tbl = '<details><summary class="small">Table view</summary><table class="tv"><tr><th>' + (weekly ? "Week of" : "Day") + "</th><th>Applied</th><th>Booked</th></tr>" +
+      bk.slice().reverse().map(function (o) { return "<tr><td>" + esc(keyLabel(o.k, true)) + "</td><td>" + o.a + "</td><td>" + o.b + "</td></tr>"; }).join("") + "</table></details>";
+    return '<div class="legend"><span><i style="background:var(--s1)"></i>Applied</span><span><i style="background:var(--s2)"></i>Booked (by application date)</span></div><div class="chart">' + s + "</div>" + tbl;
+  }
+
+  function funnelHTML(P) {
+    if (!P.cur.length) return emptyMsg(rows.length);
+    var c = stats(P.cur), reached = c.q + c.rv, stages = [["Applied", c.n], ["Qualified or review", reached], ["Booked a call", c.b], ["Showed", c.showed], ["Signed", c.signed]];
+    var statusUsed = rows.some(function (r) { return isShowed(r) || isLost(r); }), h = '<div class="fn">';
+    stages.forEach(function (sg, i) {
+      var w = c.n ? sg[1] / c.n * 100 : 0, prev = i ? stages[i - 1][1] : null;
+      var tip = sg[0] + ": " + sg[1] + (i ? " (" + fp(pct(sg[1], prev)) + " of " + stages[i - 1][0].toLowerCase() + ")" : "");
+      h += "<div>" + esc(sg[0]) + '</div><div class="bar" tabindex="0" data-tip="' + esc(tip) + '"><i style="width:' + w + '%"></i></div><div class="fnv">' + sg[1] + (i ? " · " + fp(pct(sg[1], prev)) + " of " + esc(stages[i - 1][0].toLowerCase()) : "") + "</div>";
+    });
+    return h + "</div>" + (statusUsed ? "" : '<div class="small">Showed and signed stay at 0 until "status" is filled in the sheet.</div>') + '<div class="small">Booked is counted from every applicant who booked, whatever their result.</div>';
+  }
+
+  function bdHTML(P, spec) {
+    var map = {}, total = P.cur.length;
+    P.cur.forEach(function (r) {
+      var raw = g(r, spec.k), vals = spec.multi ? raw.split("|").map(function (x) { return x.trim(); }).filter(Boolean) : [raw];
+      if (!vals.length) vals = [""];
+      vals.forEach(function (v) { var o = map[v] || (map[v] = { v: v, n: 0, b: 0 }); o.n++; if (isBooked(r)) o.b++; });
+    });
+    var list = Object.keys(map).map(function (k) { return map[k]; }), blank = map[""], items = list.filter(function (o) { return o.v !== ""; });
+    if (spec.ord && ORD[spec.k]) items.sort(function (a, b) { var x = ORD[spec.k].indexOf(a.v), y = ORD[spec.k].indexOf(b.v); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
+    else items.sort(function (a, b) { return b.n - a.n; });
+    if (!spec.ord && items.length > 10) { var rest = items.slice(10), o = { v: "__other", n: 0, b: 0 }; rest.forEach(function (x) { o.n += x.n; o.b += x.b; }); items = items.slice(0, 10); items.push(o); }
+    if (blank) items.push({ v: "", n: blank.n, b: blank.b });
+    var mx = items.reduce(function (m, o) { return Math.max(m, o.n); }, 0);
+    return items.map(function (o) {
+      var name = o.v === "" ? "(not answered)" : o.v === "__other" ? "Other" : (spec.raw ? o.v : label(spec.k, o.v)), rate = pct(o.b, o.n);
+      var tip = spec.t + " – " + name + ": " + o.n + " applied, " + o.b + " booked (" + fp(rate) + ")";
+      return '<div class="bd-row" tabindex="0" data-tip="' + esc(tip) + '"><div class="bd-l">' + esc(name) + '</div><div class="bd-bar"><i style="width:' + (o.n / mx * 100) + '%"><b style="width:' + (o.n ? o.b / o.n * 100 : 0) + '%"></b></i></div><div class="bd-n">' + o.n +
+        '</div><div class="bd-r' + (o.n < 5 ? " dim" : "") + '">' + o.b + " booked · " + fp(rate) + "</div></div>";
+    }).join("");
+  }
+  function breakdownsHTML(P) {
+    if (!P.cur.length) return emptyMsg(rows.length);
+    return '<div class="legend"><span><i style="background:var(--s1)"></i>Applied</span><span><i style="background:var(--s2)"></i>Booked (share of that group)</span></div><div class="small" style="margin-bottom:8px">Book rate = booked ÷ applied in that group. Dimmed rates are on fewer than 5 brands, so treat them as noise. Multi-select questions count a brand once per option.</div><div class="bds">' +
+      BD.map(function (s) { return '<div class="panel" style="margin:0"><h3>' + esc(s.t) + "</h3>" + bdHTML(P, s) + "</div>"; }).join("") + "</div>";
+  }
+
+  var hf = null;
+  function heatHTML(P) {
+    if (!P.cur.length) return emptyMsg(rows.length);
+    hf = hf || new Intl.DateTimeFormat("en-US", { timeZone: AZ, weekday: "short", hour: "numeric", hourCycle: "h23" });
+    var grid = [], i, j, mx = 0, best = null;
+    for (i = 0; i < 7; i++) { grid.push([]); for (j = 0; j < 24; j++) grid[i].push(0); }
+    P.cur.forEach(function (r) {
+      var d = parseDate(g(r, "created_at")); if (!d) return; var day = "", hr = 0;
+      hf.formatToParts(d).forEach(function (p) { if (p.type === "weekday") day = p.value; if (p.type === "hour") hr = parseInt(p.value, 10) % 24; });
+      var di = DOW.indexOf(day); if (di < 0) return; grid[di][hr]++;
+    });
+    grid.forEach(function (row, a) { row.forEach(function (v, b) { if (v > mx) { mx = v; best = [a, b]; } }); });
+    var hl = function (h) { return (h % 12 || 12) + (h < 12 ? "a" : "p"); }, h = '<div class="heatwrap"><div class="heat"><div></div>';
+    for (j = 0; j < 24; j++) h += '<div class="hl">' + (j % 3 === 0 ? hl(j) : "") + "</div>";
+    grid.forEach(function (row, a) {
+      h += '<div class="dl">' + DOW[a] + "</div>";
+      row.forEach(function (v, b) {
+        var p = v ? Math.round(14 + 86 * v / mx) : 0, tip = DOW[a] + " " + hl(b).replace("a", " AM").replace("p", " PM") + " AZ: " + v + (v === 1 ? " application" : " applications");
+        h += '<div class="c' + (p > 55 ? " hot" : "") + '" tabindex="0" data-tip="' + esc(tip) + '"' + (v ? ' style="background:color-mix(in srgb,var(--s1) ' + p + '%,var(--card))"' : "") + ">" + (v || "") + "</div>";
+      });
+    });
+    return h + "</div></div>" + '<div class="small" style="margin-top:6px">' + (best ? "Busiest slot: " + DOW[best[0]] + " " + hl(best[1]).replace("a", " AM").replace("p", " PM") + " AZ (" + mx + "). " : "") + "Each cell is the number of applications that arrived in that hour, Arizona time.</div>";
+  }
+
+  function renderAnalytics() {
+    var P = periodSets();
+    $("an-range").textContent = period ? "Last " + period + " days (" + keyLabel(P.from, false) + " to " + keyLabel(P.now, false) + ", AZ)" : "All time";
+    $("an-body").innerHTML = kpisHTML(P) +
+      '<div class="panel"><h3>Applications over time</h3><div class="cap">' + (period && period <= 30 ? "Daily" : "Daily up to 45 days, weekly after that") + ", Arizona dates.</div>" + seriesHTML(P) + "</div>" +
+      '<div class="panel"><h3>Funnel</h3><div class="cap">Applied to signed. Each line shows the share of the step before it.</div>' + funnelHTML(P) + "</div>" +
+      '<div class="panel"><h3>What brands tell us</h3><div class="cap">Counts and book rate per answer.</div>' + breakdownsHTML(P) + "</div>" +
+      '<div class="panel"><h3>When brands apply</h3><div class="cap">Day of week by hour, Arizona time.</div>' + heatHTML(P) + "</div>";
+  }
+
+  function applyTab() {
+    $("main").hidden = !(dataOn && tab === "applications");
+    $("analytics").hidden = !(ready && tab === "analytics");
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs a"), function (a) { var on = a.getAttribute("data-tab") === tab; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (ready && tab === "analytics") renderAnalytics();
+  }
+  window.addEventListener("hashchange", function () { tab = location.hash === "#analytics" ? "analytics" : "applications"; applyTab(); });
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs a"), function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); tab = a.getAttribute("data-tab"); try { location.hash = tab; } catch (x) {} applyTab(); });
+  });
+  $("an-period").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; period = parseInt(b.getAttribute("data-p"), 10);
+    Array.prototype.forEach.call($("an-period").querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    renderAnalytics();
+  });
+  var rt = null; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (ready && tab === "analytics") renderAnalytics(); }, 150); });
+
+  var tipEl = $("tip");
+  function showTip(el, ev) {
+    tipEl.textContent = el.getAttribute("data-tip"); tipEl.hidden = false;
+    var x, y; if (ev && ev.clientX != null && ev.type !== "focusin") { x = ev.clientX; y = ev.clientY; } else { var b = el.getBoundingClientRect(); x = b.left + b.width / 2; y = b.top; }
+    var w = tipEl.offsetWidth, h = tipEl.offsetHeight, top = y - h - 12; if (top < 8) top = y + 18;
+    tipEl.style.left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8) + "px"; tipEl.style.top = top + "px";
+  }
+  var an = $("analytics");
+  ["pointerover", "pointermove", "focusin"].forEach(function (t) { an.addEventListener(t, function (e) { var el = e.target.closest && e.target.closest("[data-tip]"); if (el) showTip(el, e); else tipEl.hidden = true; }); });
+  ["pointerleave", "focusout"].forEach(function (t) { an.addEventListener(t, function () { tipEl.hidden = true; }); });
+
+  applyTab();
+  load(false);
+})();
+</script>
+</body>
+</html>
