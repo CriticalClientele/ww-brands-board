@@ -4,134 +4,188 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
 <title>WW Brand Applications</title>
 <style>
-:root{--bg:#f6f5f2;--card:#fff;--ink:#1c1b19;--mute:#6b6963;--line:#e2e0da;--accent:#2f5d50;--accent-bg:#e4efeb;
---ok:#1f6b3a;--ok-bg:#e1f1e6;--warn:#8a5a00;--warn-bg:#fbefd2;--bad:#8c2f2f;--bad-bg:#f6dede;--info:#26527d;--info-bg:#e0ebf6}
-@media (prefers-color-scheme:dark){:root{--bg:#141412;--card:#1d1d1a;--ink:#ecebe6;--mute:#a09e96;--line:#34332e;--accent:#8fc5b5;--accent-bg:#233630;
---ok:#8fd4a4;--ok-bg:#1f3326;--warn:#e6c26a;--warn-bg:#382d12;--bad:#e59a9a;--bad-bg:#3a2222;--info:#9cc4ec;--info-bg:#1e2e40}}
+:root{color-scheme:dark;--bg:#0B0A08;--s1:#12100D;--s2:#16140F;--line:rgba(242,238,226,.10);--line2:rgba(242,238,226,.20);--ink:#F2EEE2;--mute:#C2BDAE;--dim:#8F8A7C;
+--g:#009E5D;--gd:#007A48;--gl:#3FD497;--amber:#E6B450;--red:#EE8B80;--slate:#9DB1C2;--sand:#CDB98C;
+--g-bg:rgba(0,158,93,.16);--amber-bg:rgba(230,180,80,.14);--red-bg:rgba(238,139,128,.13);--grey-bg:rgba(242,238,226,.07);--slate-bg:rgba(157,177,194,.14);
+--fh:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fb:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1000px;margin:0 auto;padding:16px 14px 60px}
-header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-h1{font-size:22px;margin:0}
-.sub{color:var(--mute);font-size:14px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:15px/1.5 var(--fb);background:radial-gradient(900px 420px at 85% -8%,rgba(0,158,93,.13),transparent 62%),radial-gradient(700px 360px at -5% 0,rgba(0,158,93,.06),transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 72px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.brandmark{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,var(--g),var(--gd));display:grid;place-items:center;font:800 15px var(--fh);color:#04140D;letter-spacing:-.02em;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 6px 18px -6px rgba(0,158,93,.7)}
+h1{font:800 22px/1.15 var(--fh);margin:0;letter-spacing:-.02em}
+h2{font:700 13px var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:26px 0 10px}
+.sub,.small{color:var(--dim);font-size:13px}
+.sub{margin-top:2px;max-width:60ch}
+.hr{display:flex;align-items:center;gap:12px;text-align:right}
 button,select,input{font:inherit;color:inherit}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
-@media (prefers-color-scheme:dark){.btn{color:#0e1a16}}
-.btn:disabled{opacity:.6;cursor:default}
-.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
-.count{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.count b{display:block;font-size:26px;line-height:1.1}
-.count span{color:var(--mute);font-size:13px}
-.filters{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
-.filters label{font-size:12px;color:var(--mute);display:block;margin-bottom:2px}
-.filters select,.filters input{width:100%;padding:9px 8px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.btn{background:linear-gradient(180deg,var(--g),var(--gd));color:#F2EEE2;border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:600;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 16px -8px rgba(0,158,93,.8);transition:filter .15s,transform .05s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--gl);outline-offset:2px}
+.bar-row,.an-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;padding:3px;background:var(--s1);gap:2px}
+.seg button{background:transparent;border:0;padding:8px 14px;min-height:40px;cursor:pointer;border-radius:8px;color:var(--mute);font-weight:500;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink);background:var(--grey-bg)}
+.seg button[aria-pressed=true]{background:var(--g-bg);color:var(--gl);font-weight:700;box-shadow:0 0 0 1px rgba(0,158,93,.45) inset}
+select,.filters input{padding:9px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--s1);color:var(--ink);appearance:none;-webkit-appearance:none}
+select{padding-right:32px;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+select:hover,.filters input:hover{border-color:var(--line2)}
+select option{background:#16140F;color:var(--ink)}
+::placeholder{color:var(--dim)}
+input[type=date]{color-scheme:dark}
+.kpis,.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin-bottom:12px}
+.kpi,.count,.panel,.card,.up,.filters,.msg{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.035) inset,0 10px 28px -16px rgba(0,0,0,.8)}
+.kpi,.count{padding:16px 16px 14px;position:relative;overflow:hidden;min-width:0}
+.kpi .l,.count .l{font-size:12.5px;color:var(--mute);font-weight:500;display:flex;align-items:center;gap:7px}
+.kpi .v,.count .v{font:800 34px/1.1 var(--fh);letter-spacing:-.025em;margin:8px 0 6px;color:var(--ink)}
+.kpi .d,.count .d{font-size:12.5px;color:var(--dim);min-height:18px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dl{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.dl.up{background:var(--g-bg);color:var(--gl)}.dl.dn{background:var(--red-bg);color:var(--red)}.dl.ne{background:var(--grey-bg);color:var(--mute)}
+.mbar{height:5px;border-radius:99px;background:var(--grey-bg);overflow:hidden;margin-top:10px}
+.mbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gd),var(--gl))}
+.kpi.hero{background:radial-gradient(420px 160px at 100% 0,rgba(0,158,93,.22),transparent 70%),linear-gradient(180deg,var(--s2),var(--s1));border-color:rgba(0,158,93,.35)}
+.kpi.hero .v{font-size:44px}
+.panel{padding:18px 18px 16px;margin-bottom:14px}
+.panel h3{margin:0 0 2px;font:700 16px var(--fh);letter-spacing:-.01em}
+.panel .cap{font-size:13px;color:var(--dim);margin-bottom:14px;max-width:80ch}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;white-space:nowrap;line-height:1.3;border:1px solid transparent}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.card{margin-bottom:10px;overflow:hidden;transition:border-color .15s,background .15s}
+.card:hover{border-color:var(--line2);background:linear-gradient(180deg,#1b1812,var(--s1))}
+.card[open]{border-color:rgba(0,158,93,.4)}
+.card summary{list-style:none;cursor:pointer;padding:14px 16px;min-height:56px;position:relative}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:"";position:absolute;right:16px;top:22px;width:8px;height:8px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg);transition:transform .15s}
+.card[open] summary::after{transform:rotate(-135deg);top:26px}
+.card summary:hover::after{border-color:var(--ink)}
+.brand{font:700 17px var(--fh);letter-spacing:-.01em;margin-right:4px;overflow-wrap:anywhere}
+.row1{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row2{margin-top:5px;color:var(--mute);font-size:13.5px;overflow-wrap:anywhere}
+.body{border-top:1px solid var(--line);padding:6px 16px 16px}
+.fl{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+.fv{font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap;color:var(--ink)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;padding:14px;margin-bottom:12px}
+.filters label,label.small{font-size:12px;color:var(--mute);display:block;margin-bottom:4px;font-weight:500}
+.filters select,.filters input{width:100%}
+.msg{padding:18px;margin:14px 0;border-style:dashed;border-color:var(--line2)}
+.msg h2{margin-top:0;text-transform:none;letter-spacing:0;font-size:17px;color:var(--ink)}
+.msg ol{padding-left:20px;margin:6px 0}
+.msg code{background:var(--bg);padding:1px 6px;border-radius:5px;font-size:13px;border:1px solid var(--line)}
+.err{border-color:rgba(238,139,128,.5);border-style:solid;background:linear-gradient(180deg,rgba(238,139,128,.08),var(--s1))}
+a{color:var(--gl)}
+.empty,.an-empty{color:var(--dim);padding:14px 0;font-size:14px}
+.chart svg{display:block;max-width:100%}
+.chart [data-tip]:focus{outline:2px solid var(--gl);outline-offset:1px}
+table.tv,table.t{border-collapse:collapse;font-size:13px;margin-top:8px}
+table.tv td,table.tv th,table.t td,table.t th{border-bottom:1px solid var(--line);padding:5px 14px 5px 0;text-align:left}
+table.t th,table.tv th{color:var(--dim);font-weight:600;font-size:12px}
+table.t td.n,table.t th.n{text-align:right}
+details>summary.small{cursor:pointer;margin-top:8px}
+.tip{position:fixed;z-index:20;background:#F2EEE2;color:#0B0A08;font-size:13px;font-weight:500;padding:7px 10px;border-radius:8px;pointer-events:none;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:2px 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:6px}
+@media(max-width:560px){.wrap{padding:14px 12px 60px}h1{font-size:19px}.kpi .v,.count .v{font-size:28px}.kpi.hero .v{font-size:38px}.hr{width:100%;justify-content:space-between;text-align:left}.panel{padding:14px 13px}}
+:root{--card:#14120E;--c1:#009E5D;--c2:#E6B450}
 .filters .wide{grid-column:1/-1}
 @media(min-width:700px){.filters .wide{grid-column:span 2}}
-h2{font-size:16px;margin:18px 0 8px}
-.upcoming{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
-.up{flex:0 0 230px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:9px 11px;font-size:14px;cursor:pointer;text-align:left}
-.up b{display:block;font-size:15px}
-.up .t{color:var(--accent);font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
-.card summary{list-style:none;cursor:pointer;padding:12px 14px;min-height:48px}
-.card summary::-webkit-details-marker{display:none}
-.row1{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.brand{font-weight:700;font-size:17px;margin-right:4px;overflow-wrap:anywhere}
-.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap}
-.c-qualified{background:var(--ok-bg);color:var(--ok)}.c-review{background:var(--warn-bg);color:var(--warn)}.c-not_fit{background:var(--bad-bg);color:var(--bad)}
-.c-yes{background:var(--info-bg);color:var(--info)}.c-no{background:var(--line);color:var(--mute)}.c-x{background:var(--line);color:var(--mute)}
-.row2{margin-top:5px;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.tabs{display:inline-flex;gap:2px;margin:0 0 18px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--s1)}
+.tabs a{display:inline-flex;align-items:center;padding:8px 20px;min-height:42px;text-decoration:none;color:var(--mute);font-weight:600;border-radius:9px;transition:background .15s,color .15s}
+.tabs a:hover{color:var(--ink);background:var(--grey-bg)}
+.tabs a.on{background:var(--g-bg);color:var(--gl);box-shadow:0 0 0 1px rgba(0,158,93,.45) inset}
+.counts{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1000px){.counts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.count .l::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.count.q .l::before{background:var(--g)}.count.r .l::before{background:var(--amber)}.count.n .l::before{background:var(--red)}.count.b .l::before{background:var(--gl)}
+.count.q .mbar i{background:var(--g)}.count.r .mbar i{background:var(--amber)}.count.n .mbar i{background:var(--red)}
+.upcoming{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity}
+.up{flex:0 0 250px;scroll-snap-align:start;border-left:3px solid var(--g);padding:12px 14px;font-size:14px;cursor:pointer;text-align:left;color:var(--ink);transition:border-color .15s,transform .15s}
+.up:hover{border-color:var(--gl);transform:translateY(-1px)}
+.up b{display:block;font:700 16px var(--fh);margin:2px 0}
+.up .t{color:var(--gl);font-weight:700;font-size:13px}
+.sm{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:6px 16px;align-items:center}
+.sm .sside{justify-self:end;width:100%}
+@media(max-width:640px){.sm{grid-template-columns:1fr}.sm .sside{justify-self:start;max-width:230px}.card summary{padding-right:40px}}
+.card summary{padding-right:44px}
 .row2 .call{color:var(--ink);font-weight:600}
-.body{border-top:1px solid var(--line);padding:6px 14px 14px}
-.grp{margin-top:16px}
-.fields{display:grid;grid-template-columns:1fr;gap:10px 18px}
+.c-qualified{background:var(--g-bg);color:var(--gl);border-color:rgba(0,158,93,.4)}
+.c-review{background:var(--amber-bg);color:var(--amber);border-color:rgba(230,180,80,.3)}
+.c-not_fit{background:var(--red-bg);color:var(--red);border-color:rgba(238,139,128,.3)}
+.c-yes{background:transparent;color:var(--gl);border-color:rgba(0,158,93,.55)}
+.c-yes::before{content:"\2713";width:auto;height:auto;background:none;font-size:11px;font-weight:800}
+.c-no,.c-x{background:var(--grey-bg);color:var(--mute);border-color:var(--line)}
+/* score meter */
+.sc{display:block;outline-offset:4px;cursor:help}
+.sct{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sct b{font:800 17px var(--fh);letter-spacing:-.01em}
+.sct em{font-style:normal;font-size:12px;color:var(--dim)}
+.scm{display:block;position:relative;height:7px;border-radius:99px;background:var(--grey-bg);margin-top:5px}
+.scm i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--gl)}
+.scm u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);border-radius:2px;opacity:.85}
+.sc-hi .sct b{color:var(--gl)}.sc-hi .scm i{background:linear-gradient(90deg,var(--gd),var(--gl))}
+.sc-mid .sct b{color:var(--amber)}.sc-mid .scm i{background:var(--amber)}
+.sc-lo .sct b{color:var(--red)}.sc-lo .scm i{background:var(--red)}
+.fv .sc{max-width:230px}
+.scl{display:grid;grid-template-columns:190px 1fr;gap:14px;align-items:center;font-size:13px;color:var(--mute);padding:12px 14px;border:1px dashed var(--line2);border-radius:12px;margin-bottom:12px}
+@media(max-width:560px){.scl{grid-template-columns:1fr}}
+.grp{margin-top:18px}
+.grp h3{font:700 13px var(--fh);letter-spacing:.07em;text-transform:uppercase;color:var(--gl);margin:0 0 12px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.fields{display:grid;grid-template-columns:1fr;gap:12px 20px}
 @media(min-width:640px){.fields{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
 .f{min-width:0}.f.wide{grid-column:1/-1}
-.fl{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
-.fv{font-size:16px;font-weight:600;color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}
 .fv .small{font-weight:400}
-.more{margin-top:18px;border-top:1px dashed var(--line);padding-top:10px}
-.more>summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;list-style:none;min-height:32px;display:flex;align-items:center}
-.more>summary::before{content:"▸";margin-right:6px}.more[open]>summary::before{content:"▾"}
+.more{margin-top:20px;border-top:1px dashed var(--line2);padding-top:10px}
+.more>summary{cursor:pointer;color:var(--gl);font-weight:600;font-size:14px;list-style:none;min-height:36px;display:flex;align-items:center}
+.more>summary::before{content:"\25B8";margin-right:6px}.more[open]>summary::before{content:"\25BE"}
 .more .fv{font-weight:400;font-size:14px}
-.grp h3{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:5px}
-dl{margin:0;display:grid;grid-template-columns:1fr;gap:0}
-@media(min-width:640px){dl{grid-template-columns:210px 1fr}}
-dt{color:var(--mute);font-size:13px;padding-top:6px}
-dd{margin:0;padding:6px 0 2px;overflow-wrap:anywhere;white-space:pre-wrap}
-@media(min-width:640px){dt{padding:6px 0 4px;border-bottom:1px solid var(--line)}dd{padding:6px 0 4px;border-bottom:1px solid var(--line)}}
-.empty{color:var(--mute)}
-a{color:var(--accent)}
-.msg{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px;margin:12px 0}
-.msg h2{margin-top:0}
-.msg ol{padding-left:20px;margin:6px 0}
-.msg code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:13px}
-.err{border-color:var(--bad);border-style:solid}
-.small{font-size:13px;color:var(--mute)}
+.empty{color:var(--dim)}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
-:root{--s1:#257de0;--s2:#f47230}
-@media (prefers-color-scheme:dark){:root{--s1:#338ced;--s2:#e76624}}
-.tabs{display:flex;gap:6px;margin:0 0 12px;border-bottom:1px solid var(--line)}
-.tabs a{display:inline-block;padding:10px 16px;min-height:44px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
-.tabs a.on{color:var(--ink);border-bottom-color:var(--accent)}
-.an-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
-.seg button{background:transparent;border:0;padding:9px 14px;min-height:44px;cursor:pointer;border-right:1px solid var(--line)}
-.seg button:last-child{border-right:0}
-.seg button[aria-pressed=true]{background:var(--accent-bg);font-weight:700;color:var(--ink)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:6px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.kpi .l{font-size:12px;color:var(--mute)}
-.kpi .v{font-size:25px;font-weight:700;line-height:1.15}
-.kpi .d{font-size:12px;color:var(--mute);min-height:16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
-.panel h3{margin:0 0 2px;font-size:15px}
-.panel .cap{font-size:13px;color:var(--mute);margin-bottom:8px}
-.an-empty{color:var(--mute);padding:14px 0;font-size:14px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:2px 0 6px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
-.chart svg{display:block;max-width:100%}
-.chart [data-tip]:hover{opacity:.85}
-.chart [data-tip]:focus{outline:2px solid var(--ink);outline-offset:1px}
-.fn{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;align-items:center;font-size:14px}
-.fn .bar{background:var(--bg);border-radius:4px;height:26px}
-.fn .bar i{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
-.fn .bar span{position:relative;font-weight:700}
-.fnrow{display:contents}
-.fnv{font-size:13px;color:var(--mute);grid-column:2;margin:-2px 0 6px}
-.bds{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
-.bd-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"l n" "bar bar" "r r";gap:1px 8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
-.bd-row:focus{outline:2px solid var(--ink)}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(176px,1fr))}
+.dl.ne{background:var(--grey-bg);color:var(--mute)}
+/* tapered funnel */
+.fnl{display:grid;gap:3px;max-width:760px;margin:0 auto}
+.fnl .st{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+.fnl .nm{font-size:13.5px;color:var(--mute);font-weight:500}
+.fnl .trk{display:flex;justify-content:center;height:46px}
+.fnl .seg2{height:100%;min-width:34px;display:flex;align-items:center;justify-content:center;font:800 17px var(--fh);color:var(--ink);transition:filter .15s}
+.fnl .seg2:hover,.fnl .seg2:focus{filter:brightness(1.15)}
+.fnl .rt{grid-column:2;font-size:12.5px;color:var(--dim);text-align:center;margin:0 0 4px}
+@media(max-width:480px){.fnl .st{grid-template-columns:1fr;gap:4px}.fnl .rt{grid-column:1}}
+.bds{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+@media(max-width:400px){.bds{grid-template-columns:1fr}}
+.bds .panel{margin:0;background:rgba(242,238,226,.025);box-shadow:none}
+.bds .panel h3{font-size:14px;margin-bottom:8px}
+.bd-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"l n" "bar bar" "r r";gap:2px 8px;padding:7px 6px;border-bottom:1px solid var(--line);font-size:14px;border-radius:8px;transition:background .15s}
+.bd-row:hover{background:var(--grey-bg)}
+.bd-row:last-child{border-bottom:0}
 @media(min-width:420px){.bd-row{grid-template-columns:128px minmax(0,1fr) 26px 112px;grid-template-areas:"l bar n r";align-items:center}}
-.bd-l{grid-area:l;overflow-wrap:anywhere}.bd-n{grid-area:n;text-align:right;font-weight:700}.bd-r{grid-area:r;font-size:12px;color:var(--mute)}
-.bd-bar{grid-area:bar;background:var(--bg);height:12px;border-radius:3px}
-.bd-bar i{display:block;height:100%;background:var(--s1);border-radius:0 3px 3px 0;min-width:2px}
-.bd-bar i b{display:block;height:100%;background:var(--s2);border-right:2px solid var(--card);border-radius:0 2px 2px 0}
-.dim{opacity:.6}
+.bd-l{grid-area:l;overflow-wrap:anywhere}.bd-n{grid-area:n;text-align:right;font:700 15px var(--fh)}.bd-r{grid-area:r;font-size:12px;color:var(--mute)}
+.bd-bar{grid-area:bar;background:var(--grey-bg);height:10px;border-radius:99px;overflow:hidden}
+.bd-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gd),var(--c1));border-radius:0 99px 99px 0;min-width:2px}
+.bd-bar i b{display:block;height:100%;background:var(--c2);border-right:2px solid var(--card);border-radius:0 99px 99px 0}
+.dim{opacity:.65}
 .heatwrap{overflow-x:auto}
-.heat{display:grid;grid-template-columns:34px repeat(24,minmax(15px,1fr));gap:2px;min-width:460px;font-size:11px;color:var(--mute)}
-.heat .c{height:24px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink);background:var(--bg)}
+.heat{display:grid;grid-template-columns:34px repeat(24,minmax(15px,1fr));gap:3px;min-width:460px;font-size:11px;color:var(--dim)}
+.heat .c{height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink);background:var(--grey-bg)}
 .heat .c.hot{color:#fff}
 .heat .hl{text-align:center}
 .heat .dl{display:flex;align-items:center}
-table.tv{border-collapse:collapse;font-size:13px;margin-top:6px}
-table.tv td,table.tv th{border-bottom:1px solid var(--line);padding:3px 10px 3px 0;text-align:left}
-.tip{position:fixed;z-index:20;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;pointer-events:none;max-width:260px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div>
+    <div class="brandmark"><div class="logo" aria-hidden="true">WW</div><div>
       <h1>WW Brand Applications</h1>
       <div class="sub">Internal. Whitelist Wealth brand page. Times shown in Arizona time (AZ) unless marked.</div>
-    </div>
-    <div style="text-align:right">
-      <button class="btn" id="refresh" type="button">Refresh</button>
-      <div class="small" id="fresh" style="margin-top:4px">Not loaded yet</div>
-    </div>
+    </div></div>
+    <div class="hr"><div class="small" id="fresh">Not loaded yet</div><button class="btn" id="refresh" type="button">Refresh</button></div>
   </header>
 
   <nav class="tabs" aria-label="Views"><a href="#applications" data-tab="applications" class="on">Applications</a><a href="#analytics" data-tab="analytics">Analytics</a></nav>
@@ -160,7 +214,8 @@ table.tv td,table.tv th{border-bottom:1px solid var(--line);padding:3px 10px 3px
       <div><label for="f-sort">Sort</label><select id="f-sort"><option value="new">Newest first</option><option value="call">Call time, soonest</option></select></div>
       <div class="wide"><label for="f-q">Search brand, name, email, phone</label><input id="f-q" type="search" placeholder="Search"></div>
     </div>
-    <div class="small" id="shown" style="margin-bottom:8px"></div>
+    <div class="scl" id="sclegend"></div>
+    <div class="small" id="shown" style="margin-bottom:10px"></div>
     <div id="list"></div>
   </div>
 </div>
@@ -171,6 +226,9 @@ table.tv td,table.tv th{border-bottom:1px solid var(--line);padding:3px 10px 3px
   var SERVER = "Google Drive", TOOL = "download_file_content";
   var AZ = "America/Phoenix";
   var $ = function (id) { return document.getElementById(id); };
+  /* Application score scale. Mirrors QUAL and the point table in pages/ww-brands/app.js:
+     revenue 5 + ad spend 5 + budget 4 + videos 3 + timeline 3 + on Trybe 2 + role 1 + channel 1 + wants 1 = 25. Change the max here only. */
+  var SCORE = { MAX: 25, QUALIFIED_MIN: 9, NOT_FIT_BELOW: 5 };
   var rows = [], loadedAt = null, mcp = null;
   var tab = (/analytics/.test(location.hash)) ? "analytics" : "applications", dataOn = false, ready = false, period = 30;
 
@@ -225,6 +283,15 @@ table.tv td,table.tv th{border-bottom:1px solid var(--line);padding:3px 10px 3px
   }
   function isBooked(r) { return g(r, "booked") === "yes"; }
   function chip(cls, text) { return '<span class="chip ' + cls + '">' + esc(text) + "</span>"; }
+  /* Score meter: "23/25", percent, bar filled to score/MAX, tick at the qualified minimum. Tooltip explains the rules. */
+  function scoreTip(n) {
+    return "Score " + n + " of " + SCORE.MAX + " (" + Math.round(n / SCORE.MAX * 100) + "%). A score of " + SCORE.QUALIFIED_MIN + " or more, plus the gates (US samples, start within 30 days, spend or revenue gate, decision-maker), means Qualified. Under " + SCORE.NOT_FIT_BELOW + " is Not a fit. In between is Review.";
+  }
+  function scoreHTML(v) {
+    var n = parseFloat(v); if (isNaN(n)) return "";
+    var p = Math.max(0, Math.min(100, n / SCORE.MAX * 100)), cls = n >= SCORE.QUALIFIED_MIN ? "hi" : n < SCORE.NOT_FIT_BELOW ? "lo" : "mid", tip = scoreTip(n);
+    return '<span class="sc sc-' + cls + '" tabindex="0" data-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '"><span class="sct"><b>' + n + "/" + SCORE.MAX + "</b><em>" + Math.round(p) + '%</em></span><span class="scm"><i style="width:' + p + '%"></i><u style="left:' + (SCORE.QUALIFIED_MIN / SCORE.MAX * 100) + '%"></u></span></span>';
+  }
 
   /* ---------- CSV ---------- */
   function parseCSV(t) {
@@ -352,25 +419,30 @@ table.tv td,table.tv th{border-bottom:1px solid var(--line);padding:3px 10px 3px
     var rv = rows.filter(function (r) { return g(r, "result") === "review"; }).length;
     var nf = rows.filter(function (r) { return g(r, "result") === "not_fit"; }).length;
     var b = rows.filter(isBooked).length, u = upcoming().length;
-    var items = [[rows.length, "Applied"], [q, "Qualified"], [rv, "Review"], [nf, "Not a fit"], [b, "Booked"], [u, "Upcoming calls"]];
-    $("counts").innerHTML = items.map(function (i) { return '<div class="count"><b>' + i[0] + "</b><span>" + esc(i[1]) + "</span></div>"; }).join("");
+    var T = rows.length, items = [[T, "Applied", "", null], [q, "Qualified", "q", q], [rv, "Review", "r", rv], [nf, "Not a fit", "n", nf], [b, "Booked", "b", b], [u, "Upcoming calls", "", null]];
+    $("counts").innerHTML = items.map(function (i) {
+      var share = i[3] != null && T ? Math.round(i[3] / T * 1000) / 10 : null;
+      return '<div class="count ' + i[2] + '"><div class="l">' + esc(i[1]) + '</div><div class="v">' + i[0] + '</div><div class="d">' + (share != null ? share + "% of applied" : "") + "</div>" +
+        (share != null ? '<div class="mbar" role="img" aria-label="' + esc(i[1] + " " + share + "% of applied") + '"><i style="width:' + share + '%"></i></div>' : "") + "</div>";
+    }).join("");
   }
   function cardSummary(r, i) {
     var res = g(r, "result"), name = (g(r, "first_name") + " " + g(r, "last_name")).trim();
     var call = g(r, "call_start"), own = callOwn(r);
     var bookedTxt = isBooked(r) ? (call ? "Booked" : "Booked (no call time stored)") : "Not booked";
     var src = [g(r, "utm_source"), g(r, "utm_campaign")].filter(Boolean).join(" / ") || (g(r, "heard_from") ? "Heard from: " + label("heard_from", g(r, "heard_from")) : "");
-    return '<summary><div class="row1"><span class="brand">' + esc(g(r, "brand_name") || "(no brand name)") + "</span>" +
+    return '<summary><div class="sm"><div><div class="row1"><span class="brand">' + esc(g(r, "brand_name") || "(no brand name)") + "</span>" +
       chip("c-" + (L.result[res] ? res : "x"), L.result[res] || res || "No result") + chip(isBooked(r) ? "c-yes" : "c-no", bookedTxt) +
       (g(r, "status") ? chip("c-x", g(r, "status")) : "") + "</div>" +
       '<div class="row2">' + esc(name) + (g(r, "email") ? " · " + esc(g(r, "email")) : "") + (g(r, "phone") ? " · " + esc(g(r, "phone")) : "") + "</div>" +
       '<div class="row2">Applied ' + esc(whenAZ(g(r, "created_at"))) + "</div>" +
       (call ? '<div class="row2 call">Call ' + esc(whenAZ(call)) + (own ? " · brand time: " + esc(own) : "") + "</div>" : "") +
-      (src ? '<div class="row2">Source: ' + esc(src) + "</div>" : "") + "</summary>";
+      (src ? '<div class="row2">Source: ' + esc(src) + "</div>" : "") + '</div><div class="sside">' + scoreHTML(g(r, "score")) + "</div></div></summary>";
   }
   function valueHTML(r, k, kind) {
     var v = g(r, k); if (!v) return '<span class="empty">(blank)</span>';
     if (kind === "time") { var d = parseDate(v); if (d) { var o = callOwn(r); return esc(fmt(d, AZ) + " AZ") + (k === "call_start" && o ? '<br><span class="small">Brand time: ' + esc(o) + "</span>" : ""); } }
+    if (k === "score") { var sh = scoreHTML(v); if (sh) return sh; }
     if (kind === "mail") return '<a href="mailto:' + esc(encodeURIComponent(v).replace(/%40/g, "@")) + '">' + esc(v) + "</a>";
     if (kind === "tel") return '<a href="tel:' + esc(v.replace(/[^\d+]/g, "")) + '">' + esc(v) + "</a>";
     if ((kind === "url" || /_uri$/.test(k)) && /^https:\/\//i.test(v)) return '<a href="' + esc(v) + '" target="_blank" rel="noopener noreferrer">' + esc(v) + "</a>";
@@ -413,6 +485,7 @@ table.tv td,table.tv th{border-bottom:1px solid var(--line);padding:3px 10px 3px
         '<span class="small">' + esc(L.result[g(r, "result")] || g(r, "result")) + (g(r, "revenue_band") ? " · " + esc(label("revenue_band", g(r, "revenue_band"))) : "") + "</span></button>";
     }).join("");
     var list = filtered();
+    $("sclegend").innerHTML = '<div>' + scoreHTML(SCORE.QUALIFIED_MIN + 5) + '</div><div><b style="color:var(--ink)">How to read the score.</b> Every application is scored out of ' + SCORE.MAX + '. The white tick marks ' + SCORE.QUALIFIED_MIN + '. A score of ' + SCORE.QUALIFIED_MIN + ' or more, plus all the gates (US samples, start within 30 days, spend or revenue gate, decision-maker), means Qualified. Under ' + SCORE.NOT_FIT_BELOW + ' is Not a fit. Anything in between is Review. Hover a score for this note.</div>';
     $("shown").textContent = "Showing " + list.length + " of " + rows.length;
     $("list").innerHTML = list.length ? list.map(function (r, i) { return '<details class="card" data-id="' + esc(g(r, "app_id")) + '">' + cardSummary(r, i) + "</details>"; }).join("")
       : '<div class="msg">No applications match these filters.</div>';
@@ -481,7 +554,14 @@ table.tv td,table.tv th{border-bottom:1px solid var(--line);padding:3px 10px 3px
     } else cur = rows.filter(function (r) { return r._k; });
     return { now: now, from: from, cur: cur, prev: prev };
   }
-  function kpi(l, v, d) { return '<div class="kpi"><div class="l">' + esc(l) + '</div><div class="v">' + esc(v) + '</div><div class="d">' + esc(d || "") + "</div></div>"; }
+  /* Detail text may hold parts split by " · ". Arrow parts become pills; the arrow carries the direction, not color (more review or not-fit is not "good"). */
+  function dHTML(d) {
+    return String(d || "").split(" · ").filter(Boolean).map(function (p) {
+      var ar = p.charAt(0) === "▲" || p.charAt(0) === "▼" || p === "no change";
+      return ar ? '<span class="dl ne">' + esc(p) + "</span>" : "<span>" + esc(p) + "</span>";
+    }).join("");
+  }
+  function kpi(l, v, d) { return '<div class="kpi"><div class="l">' + esc(l) + '</div><div class="v">' + esc(v) + '</div><div class="d">' + dHTML(d) + "</div></div>"; }
 
   function kpisHTML(P) {
     var c = stats(P.cur), p = P.prev ? stats(P.prev) : null;
@@ -520,25 +600,27 @@ table.tv td,table.tv th{border-bottom:1px solid var(--line);padding:3px 10px 3px
     var every = Math.ceil(n / Math.max(1, Math.floor(pw / 46)));
     bk.forEach(function (o, i) {
       var cx = ml + bw * i + bw / 2, tip = (weekly ? "Week of " + keyLabel(o.k, false) : keyLabel(o.k, true)) + ": " + o.a + " applied, " + o.b + " booked";
-      if (o.a) s += '<rect x="' + (cx - barW / 2) + '" y="' + y(o.a) + '" width="' + barW + '" height="' + (y(0) - y(o.a)) + '" rx="2" fill="var(--s1)"/>';
-      if (o.b) s += '<rect x="' + (cx - bkW / 2) + '" y="' + y(o.b) + '" width="' + bkW + '" height="' + (y(0) - y(o.b)) + '" rx="2" fill="var(--s2)" stroke="var(--card)" stroke-width="2"/>';
+      if (o.a) s += '<rect x="' + (cx - barW / 2) + '" y="' + y(o.a) + '" width="' + barW + '" height="' + (y(0) - y(o.a)) + '" rx="2" fill="var(--c1)"/>';
+      if (o.b) s += '<rect x="' + (cx - bkW / 2) + '" y="' + y(o.b) + '" width="' + bkW + '" height="' + (y(0) - y(o.b)) + '" rx="2" fill="var(--c2)" stroke="var(--card)" stroke-width="2"/>';
       if (i % every === 0) s += '<text x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" fill="var(--mute)">' + esc(keyLabel(o.k, false)) + "</text>";
       s += '<rect x="' + (ml + bw * i) + '" y="' + mt + '" width="' + bw + '" height="' + ph + '" fill="transparent" tabindex="0" data-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '"/>';
     });
     s += "</svg>";
     var tbl = '<details><summary class="small">Table view</summary><table class="tv"><tr><th>' + (weekly ? "Week of" : "Day") + "</th><th>Applied</th><th>Booked</th></tr>" +
       bk.slice().reverse().map(function (o) { return "<tr><td>" + esc(keyLabel(o.k, true)) + "</td><td>" + o.a + "</td><td>" + o.b + "</td></tr>"; }).join("") + "</table></details>";
-    return '<div class="legend"><span><i style="background:var(--s1)"></i>Applied</span><span><i style="background:var(--s2)"></i>Booked (by application date)</span></div><div class="chart">' + s + "</div>" + tbl;
+    return '<div class="legend"><span><i style="background:var(--c1)"></i>Applied</span><span><i style="background:var(--c2)"></i>Booked (by application date)</span></div><div class="chart">' + s + "</div>" + tbl;
   }
 
   function funnelHTML(P) {
     if (!P.cur.length) return emptyMsg(rows.length);
     var c = stats(P.cur), reached = c.q + c.rv, stages = [["Applied", c.n], ["Qualified or review", reached], ["Booked a call", c.b], ["Showed", c.showed], ["Signed", c.signed]];
-    var statusUsed = rows.some(function (r) { return isShowed(r) || isLost(r); }), h = '<div class="fn">';
+    var statusUsed = rows.some(function (r) { return isShowed(r) || isLost(r); }), h = '<div class="fnl">', cols = ["#00A862", "#009E5D", "#008F54", "#007F4A", "#006E40"];
     stages.forEach(function (sg, i) {
       var w = c.n ? sg[1] / c.n * 100 : 0, prev = i ? stages[i - 1][1] : null;
+      var nx = i < stages.length - 1 ? (c.n ? stages[i + 1][1] / c.n * 100 : 0) : w * .8, ins = w ? Math.max(0, Math.min(50, (1 - Math.min(nx, w) / w) / 2 * 100)) : 0;
       var tip = sg[0] + ": " + sg[1] + (i ? " (" + fp(pct(sg[1], prev)) + " of " + stages[i - 1][0].toLowerCase() + ")" : "");
-      h += "<div>" + esc(sg[0]) + '</div><div class="bar" tabindex="0" data-tip="' + esc(tip) + '"><i style="width:' + w + '%"></i></div><div class="fnv">' + sg[1] + (i ? " · " + fp(pct(sg[1], prev)) + " of " + esc(stages[i - 1][0].toLowerCase()) : "") + "</div>";
+      h += '<div class="st"><div class="nm">' + esc(sg[0]) + '</div><div class="trk"><div class="seg2" tabindex="0" data-tip="' + esc(tip) + '" style="width:' + w + "%;background:linear-gradient(180deg," + cols[i] + "," + cols[Math.min(i + 1, 4)] + ");clip-path:polygon(0 0,100% 0," + (100 - ins).toFixed(1) + "% 100%," + ins.toFixed(1) + '% 100%)">' + sg[1] + "</div></div>" +
+        '<div class="rt">' + (i ? fp(pct(sg[1], prev)) + " of " + esc(stages[i - 1][0].toLowerCase()) : "&nbsp;") + "</div></div>";
     });
     return h + "</div>" + (statusUsed ? "" : '<div class="small">Showed and signed stay at 0 until "status" is filled in the sheet.</div>') + '<div class="small">Booked is counted from every applicant who booked, whatever their result.</div>';
   }
@@ -565,7 +647,7 @@ table.tv td,table.tv th{border-bottom:1px solid var(--line);padding:3px 10px 3px
   }
   function breakdownsHTML(P) {
     if (!P.cur.length) return emptyMsg(rows.length);
-    return '<div class="legend"><span><i style="background:var(--s1)"></i>Applied</span><span><i style="background:var(--s2)"></i>Booked (share of that group)</span></div><div class="small" style="margin-bottom:8px">Book rate = booked ÷ applied in that group. Dimmed rates are on fewer than 5 brands, so treat them as noise. Multi-select questions count a brand once per option.</div><div class="bds">' +
+    return '<div class="legend"><span><i style="background:var(--c1)"></i>Applied</span><span><i style="background:var(--c2)"></i>Booked (share of that group)</span></div><div class="small" style="margin-bottom:8px">Book rate = booked ÷ applied in that group. Dimmed rates are on fewer than 5 brands, so treat them as noise. Multi-select questions count a brand once per option.</div><div class="bds">' +
       BD.map(function (s) { return '<div class="panel" style="margin:0"><h3>' + esc(s.t) + "</h3>" + bdHTML(P, s) + "</div>"; }).join("") + "</div>";
   }
 
@@ -587,7 +669,7 @@ table.tv td,table.tv th{border-bottom:1px solid var(--line);padding:3px 10px 3px
       h += '<div class="dl">' + DOW[a] + "</div>";
       row.forEach(function (v, b) {
         var p = v ? Math.round(14 + 86 * v / mx) : 0, tip = DOW[a] + " " + hl(b).replace("a", " AM").replace("p", " PM") + " AZ: " + v + (v === 1 ? " application" : " applications");
-        h += '<div class="c' + (p > 55 ? " hot" : "") + '" tabindex="0" data-tip="' + esc(tip) + '"' + (v ? ' style="background:color-mix(in srgb,var(--s1) ' + p + '%,var(--card))"' : "") + ">" + (v || "") + "</div>";
+        h += '<div class="c' + (p > 55 ? " hot" : "") + '" tabindex="0" data-tip="' + esc(tip) + '"' + (v ? ' style="background:color-mix(in srgb,var(--c1) ' + p + '%,var(--card))"' : "") + ">" + (v || "") + "</div>";
       });
     });
     return h + "</div></div>" + '<div class="small" style="margin-top:6px">' + (best ? "Busiest slot: " + DOW[best[0]] + " " + hl(best[1]).replace("a", " AM").replace("p", " PM") + " AZ (" + mx + "). " : "") + "Each cell is the number of applications that arrived in that hour, Arizona time.</div>";
@@ -627,7 +709,7 @@ table.tv td,table.tv th{border-bottom:1px solid var(--line);padding:3px 10px 3px
     var w = tipEl.offsetWidth, h = tipEl.offsetHeight, top = y - h - 12; if (top < 8) top = y + 18;
     tipEl.style.left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8) + "px"; tipEl.style.top = top + "px";
   }
-  var an = $("analytics");
+  var an = document;   /* tooltips work on both tabs (score meters live on Applications) */
   ["pointerover", "pointermove", "focusin"].forEach(function (t) { an.addEventListener(t, function (e) { var el = e.target.closest && e.target.closest("[data-tip]"); if (el) showTip(el, e); else tipEl.hidden = true; }); });
   ["pointerleave", "focusout"].forEach(function (t) { an.addEventListener(t, function () { tipEl.hidden = true; }); });
 
